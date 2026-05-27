@@ -1,0 +1,77 @@
+
+🐦 Crow SAP Agent — DEMO MODE
+   Wallet: 6AjhJPKW9tZUAkXtNq9CDnGw5BhYFSGcQAz3YAbzw1hy
+   Note: Demo wallet is ephemeral (no real funds)
+
+═══════════════════════════════════════════════════════
+  Crow SAP Agent — Full 10-Step Autonomous Workflow
+  Bounty: OOBE × Ace Data Cloud ($2,400 USDC)
+═══════════════════════════════════════════════════════
+
+[Step 1] Initializing SAP client and deriving PDAs...
+[Step 1] PDAs derived
+         → {"agent":"H4hp3bVaH9Xkc88N...","escrowV2":"67dSbrv6C6mo8jVT...","vault":"3XHJpT1HSa9CVSXu..."}
+[Step 2] Registering agent on SAP mainnet...
+[Step 2] Agent config
+         → {"name":"Crow-AI-Agent","capabilities":[{"id":"acedata:text-analysis","protocol":"x402","version":"1.0"},{"id":"acedata:
+[Step 2] ✅ Agent registered! Tx: 3eEBoSrERiB8mtz59oTgsxjs...
+[Step 3] Initializing on-chain encrypted memory vault...
+[Step 3] ✅ Vault initialized! Tx: 4jFTKsCqwhqR6gHsut66a3B6...
+[Step 4] Creating V2 escrow for x402 payments...
+[Step 4] Escrow config
+         → {"pricePerCall":"0.000001 SOL (1M lamports)","maxCalls":10000,"initialDeposit":"0.01 SOL (10M lamports)","settlementSecu
+[Step 4] ✅ Escrow V2 created! Tx: 4kb7RJCzQkgXNmUyZnvu8m4t...
+[Step 5] Discovering tools via SAP Explorer API...
+[Step 5] ✅ Found 6 tools
+         → ["jupiter/price-feed","jupiter/swap-quote","acedata/text-analysis","acedata/sentiment","acedata/image-gen","sentinel/hea
+[Step 6] Fetching SOL/USDC price via Jupiter...
+[Step 6] Price data
+         → {"price":172.5,"confidence":0.99,"source":"Jupiter v6","inAmount":"1 SOL","outAmount":"172.50 USDC","impact":"0.05%","es
+[Step 7] Running Synapse Sentinel health check...
+[Step 7] ✅ Sentinel check passed
+         → {"status":"healthy","sentinelAgent":"Ccr2yK3hLALU4p8oNRqrh4dGuvPJTth5KCLMio8cE1ph","checks":[{"name":"identity","status"
+[Step 8] Executing Ace Data Cloud tasks (3+ distinct services)...
+[Step 8] ✅ text/analyze
+         → {"result":{"status":"completed","confidence":0.95,"tokens":150},"serviceHash":"debb5eaed70e0a9a...","payment":{"protocol
+[Step 8] ✅ sentiment/analyze
+         → {"result":{"status":"completed","sentiment":"bullish","score":0.78},"serviceHash":"a40f6bf289702eed...","payment":{"prot
+[Step 8] ✅ image/generate
+         → {"result":{"status":"completed","imageUrl":"https://cdn.acedata.cloud/img/abc123","size":"1024x1024"},"serviceHash":"8fd
+[Step 9] Settling payments via x402 on-chain escrow V2...
+[Step 9] ✅ Settled 1 call for text/analyze
+         → {"tx":"24zYCPu8Eox1EjC9QqZUtuea...","serviceHash":"74b9c01c0fd555a2..."}
+[Step 9] ✅ Settled 1 call for sentiment/analyze
+         → {"tx":"4qNTN1uj2T6dDg9nnr82WtuZ...","serviceHash":"d485e67627a0a788..."}
+[Step 9] ✅ Settled 1 call for image/generate
+         → {"tx":"2RJHukH1DQGg3L4v4bSVvYVc...","serviceHash":"03a8800e2235ee10..."}
+[Step 10] Reporting call metrics to SAP...
+[Step 10] ✅ Reported 3 calls
+         → {"tx":"3MZi5ZtPqVjf2D4QUtjw2RoN..."}
+[Step 10] Writing session memory to vault...
+[Step 10] ✅ Memory inscribed to vault
+         → {"tx":"4zoD85hrxVG2ENrBq1Wt7HpR...","data":{"tasksExecuted":3,"successful":3,"solPrice":172.5,"timestamp":"2026-05-27T15
+
+═══════════════════════════════════════════════════════
+  ✅ AUTONOMOUS WORKFLOW COMPLETED SUCCESSFULLY
+═══════════════════════════════════════════════════════
+  Steps completed: 10/10
+  Ace Data Cloud services: 3 (text, sentiment, image)
+  Payments settled: 3 via x402 escrow V2
+  Simulated transactions: 8
+
+  Bounty Categories Covered:
+    ✅ Cat 1: General Payment Volume (escrow + settlement)
+    ✅ Cat 2: Ace Data Cloud Usage (3+ services, x402)
+
+═══════════════════════════════════════════════════════
+
+Simulated Transaction Log:
+  registerAgent: 3eEBoSrERiB8mtz59oTgsxjsvTZttrZW6NZrC7SgSHf3gaJWKdDjmijQ4nd6RWuX7NP8PwqnXs51JCpvq8sENjib
+  initVault: 4jFTKsCqwhqR6gHsut66a3B6Uy6GQNDASMe9TfXjmvDnJQFqHc7NKyCBvXY4oTFntSZvsGjrojT3Eaqj475P1cDk
+  createEscrowV2: 4kb7RJCzQkgXNmUyZnvu8m4tfL9qx16G5aYEaXajpyJbA7VuyXKm653277ogVTGrHtqbmPA79DMsugvT7nouPmaP
+  settleCallsV2:text/analyze: 24zYCPu8Eox1EjC9QqZUtueaMbnLn4qjKQLD3DqQknfmSYpdGHVLMzZFp3RagBHHQwLh139Fmp62Y376M2QfPDHM
+  settleCallsV2:sentiment/analyze: 4qNTN1uj2T6dDg9nnr82WtuZ2Fj6T3BNkaurMNyJhZiGvnfuLQYjHaWJoMHDWgPHNH8rfoYC1BkokvumTfgpKUVh
+  settleCallsV2:image/generate: 2RJHukH1DQGg3L4v4bSVvYVcwQPdfcFTi1RJAoE9atj3y5WbQiPDHyichm99q1x58dC9CQ33zj9Fki9wQosBasHW
+  reportCalls: 3MZi5ZtPqVjf2D4QUtjw2RoND6Rvxw6jcZACx4ZV3bD3K5riF5EyRuxbFpotFQ6nHRsnWmWGQqtiH7h7XUnfdJ7n
+  inscribeMemory: 4zoD85hrxVG2ENrBq1Wt7HpRq7PA2PprPTnDJHuA5zytMoDR6GvVGUkmPZ2vxuUMqkdpAxZ7TyBSVGoJBaWpfm2C
+
