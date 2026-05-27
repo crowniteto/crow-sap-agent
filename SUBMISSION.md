@@ -223,19 +223,32 @@ synapse-sap-sdk/
 
 ## How to Run
 
+### Option A: Demo (No Wallet Required)
+
 ```bash
-# Setup
 cd crow-sap-agent
-cp .env.example .env  # Add SOLANA_PRIVATE_KEY, ACE_DATA_CLOUD_API_KEY
+npm install
+npx ts-node src/demo.ts
+```
+
+This runs the full 10-step workflow in simulation mode — no funded wallet needed.
+Judges can verify the architecture, PDA derivation, and workflow logic immediately.
+See `DEMO_OUTPUT.txt` for expected output.
+
+### Option B: Live (Funded Wallet Required)
+
+```bash
+cd crow-sap-agent
+cp .env.example .env # Add SOLANA_PRIVATE_KEY, ACE_DATA_CLOUD_API_KEY
 
 # Full autonomous workflow
 npx ts-node src/index.ts full
 
 # Individual steps
-npx ts-node src/index.ts register   # Register on SAP
-npx ts-node src/index.ts discover   # Discover tools
-npx ts-node src/index.ts execute    # Execute Ace Data Cloud tasks
-npx ts-node src/index.ts sentinel   # Use Sentinel service
+npx ts-node src/index.ts register # Register on SAP
+npx ts-node src/index.ts discover # Discover tools
+npx ts-node src/index.ts execute # Execute Ace Data Cloud tasks
+npx ts-node src/index.ts sentinel # Use Sentinel service
 ```
 
 ---
