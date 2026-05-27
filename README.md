@@ -101,7 +101,7 @@ The agent manually builds `VersionedTransaction`s, signs with the agent keypair,
 
 ```bash
 # Clone
-git clone https://github.com/YOUR_USERNAME/crow-sap-agent.git
+git clone https://github.com/crowniteto/crow-sap-agent.git
 cd crow-sap-agent
 
 # Install
