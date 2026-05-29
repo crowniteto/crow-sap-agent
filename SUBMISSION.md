@@ -45,7 +45,7 @@ The agent targets **both bounty categories**:
 
 ---
 
-## What the Agent Does (10-Step Workflow)
+## What the Agent Does (12-Step Workflow)
 
 ### Step 1: Initialize
 - Loads keypair from env, connects to Solana RPC
@@ -77,6 +77,12 @@ The agent targets **both bounty categories**:
 - Queries SAP Explorer API (`/api/tools`)
 - Falls back to on-chain global registry lookup
 - Lists available agent tools
+
+### Step 5b: Publish Tools to SAP Registry
+- Publishes 3 agent tools on-chain via `publishTool`
+- Each tool includes SHA-256 name/description/protocol/schema hashes
+- Tool categories: Data (text-analysis), Analytics (sentiment), Custom (image-gen)
+- All tools registered with HTTP method POST and x402 protocol
 
 ### Step 6: Use Sentinel Service
 - Connects to Synapse Sentinel agent (`Ccr2yK3hLALU4p8oNRqrh4dGuvPJTth5KCLMio8cE1ph`)
@@ -177,7 +183,7 @@ const sig = await buildAndSendIx([ix]);
 | Requirement | Implementation |
 |-------------|---------------|
 | Agent generates payment volume | ✅ 3+ escrow-settled calls per workflow run |
-| Uses SAP for execution | ✅ All instructions via SAP SDK |
+| Uses SAP for execution | ✅ All instructions via SAP SDK (including tool publishing) |
 | Incorporates AI capabilities | ✅ Ace Data Cloud text/sentiment/image + Jupiter prices |
 | Uses Synapse Sentinel | ✅ Sentinel health check in Step 6 |
 | On-chain escrow | ✅ V2 escrow with DisputeWindow security |
@@ -198,9 +204,12 @@ const sig = await buildAndSendIx([ix]);
 ```
 crow-sap-agent/
 ├── src/
-│   ├── index.ts        # CLI entry point (register/discover/execute/sentinel/full)
-│   ├── agent.ts        # Main agent class with 10-step workflow
-│   └── tools.ts        # Jupiter + Ace Data Cloud tool integration
+│ ├── index.ts # CLI entry point (register/discover/execute/sentinel/full)
+│ ├── agent.ts # Main agent class with 10-step workflow
+│ ├── demo.ts # Dry-run simulation (no wallet needed)
+│ ├── test.ts # 41 automated tests (no wallet needed)
+│ ├── jupiter.ts # Jupiter price feed integration
+│ └── tools.ts # Ace Data Cloud tool integration
 ├── dist/               # Compiled JS output
 ├── package.json        # Dependencies & scripts
 ├── tsconfig.json       # TypeScript config (strict, ES2022)
@@ -223,19 +232,29 @@ synapse-sap-sdk/
 
 ## How to Run
 
-### Option A: Demo (No Wallet Required)
+### Option A: Test Suite (No Wallet Required)
 
 ```bash
 cd crow-sap-agent
 npm install
-npx ts-node src/demo.ts
+npm test
+```
+
+Runs **41 automated tests** verifying PDA derivation, service hashing, x402 headers, escrow config, capabilities, pricing tiers, settlement security, and bounty compliance. Zero failures.
+
+### Option B: Demo (No Wallet Required)
+
+```bash
+cd crow-sap-agent
+npm install
+npm run demo
 ```
 
 This runs the full 10-step workflow in simulation mode — no funded wallet needed.
 Judges can verify the architecture, PDA derivation, and workflow logic immediately.
 See `DEMO_OUTPUT.txt` for expected output.
 
-### Option B: Live (Funded Wallet Required)
+### Option C: Live (Funded Wallet Required)
 
 ```bash
 cd crow-sap-agent

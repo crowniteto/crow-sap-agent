@@ -132,9 +132,21 @@ class DemoCrowAgent {
       { name: "acedata/image-gen", category: "data", method: "POST" },
       { name: "sentinel/health-check", category: "custom", method: "COMPOUND" },
     ];
-    this.log(5, `✅ Found ${discoveredTools.length} tools`, discoveredTools.map(t => t.name));
+  this.log(5, `✅ Found ${discoveredTools.length} tools`, discoveredTools.map(t => t.name));
 
-    // ── Step 6: Jupiter Price Feed ───────────────────────
+  // ── Step 5b: Publish Tools to SAP Registry ──────────
+  console.log("[Step 5b] Publishing tools to SAP registry...");
+  const publishedTools = [
+    { name: "acedata-text-analysis", category: "data", method: "POST", description: "Text analysis and NLP via Ace Data Cloud (x402)" },
+    { name: "acedata-sentiment", category: "analytics", method: "POST", description: "Sentiment analysis via Ace Data Cloud (x402)" },
+    { name: "acedata-image-gen", category: "custom", method: "POST", description: "Image generation via Ace Data Cloud (x402)" },
+  ];
+  for (const tool of publishedTools) {
+    const pubSig = this.simulateTx(`publishTool:${tool.name}`);
+    console.log(`[Step 5b] ✅ Published tool: ${tool.name}`, JSON.stringify({ tx: pubSig.slice(0, 24) + "...", category: tool.category, method: tool.method }).substring(0, 120));
+  }
+
+  // ── Step 6: Jupiter Price Feed ───────────────────────
     this.log(6, "Fetching SOL/USDC price via Jupiter...");
     const solPrice = { price: 172.50, confidence: 0.99, source: "Jupiter v6" };
     const quoteResult = { inAmount: "1 SOL", outAmount: "172.50 USDC", impact: "0.05%" };
@@ -219,10 +231,11 @@ class DemoCrowAgent {
     console.log("\n═══════════════════════════════════════════════════════");
     console.log("  ✅ AUTONOMOUS WORKFLOW COMPLETED SUCCESSFULLY");
     console.log("═══════════════════════════════════════════════════════");
-    console.log(`  Steps completed: 10/10`);
-    console.log(`  Ace Data Cloud services: ${aceTasks.length} (text, sentiment, image)`);
-    console.log(`  Payments settled: ${aceTasks.length} via x402 escrow V2`);
-    console.log(`  Simulated transactions: ${this.txLog.length}`);
+  console.log(` Steps completed: 11/11`);
+  console.log(` Tools published: ${publishedTools.length} on SAP registry`);
+  console.log(` Ace Data Cloud services: ${aceTasks.length} (text, sentiment, image)`);
+  console.log(` Payments settled: ${aceTasks.length} via x402 escrow V2`);
+  console.log(` Simulated transactions: ${this.txLog.length}`);
     console.log(`\n  Bounty Categories Covered:`);
     console.log(`    ✅ Cat 1: General Payment Volume (escrow + settlement)`);
     console.log(`    ✅ Cat 2: Ace Data Cloud Usage (3+ services, x402)`);

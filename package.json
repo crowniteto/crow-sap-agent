@@ -3,7 +3,14 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsc",
+    "demo": "npx ts-node src/demo.ts",
+    "start": "npx ts-node src/index.ts full",
+    "register": "npx ts-node src/index.ts register",
+    "discover": "npx ts-node src/index.ts discover",
+    "execute": "npx ts-node src/index.ts execute",
+    "sentinel": "npx ts-node src/index.ts sentinel",
+    "test": "npx ts-node src/test.ts"
   },
   "keywords": [],
   "author": "",

@@ -725,11 +725,18 @@ export class CrowSapAgent {
     await this.createEscrow();
 
   // Step 5: Discover tools
-  console.log("\n[Crow] ── Step 5: Discovering tools ──");
-  await this.discoverTools();
+    console.log("\n[Crow] ── Step 5: Discovering tools ──");
+    await this.discoverTools();
 
-  // Step 6: Jupiter price feed (bounty: AI capabilities with Jupiter)
-  console.log("\n[Crow] ── Step 6: Jupiter Price Feed ──");
+    // Step 5b: Publish tools to SAP registry
+    console.log("\n[Crow] ── Step 5b: Publishing tools to SAP registry ──");
+    const { ToolHttpMethod, ToolCategory } = await import("@oobe-protocol-labs/synapse-sap-sdk/types");
+    await this.publishTool("acedata-text-analysis", "Text analysis and NLP via Ace Data Cloud (x402)", ToolHttpMethod.Post, ToolCategory.Data);
+    await this.publishTool("acedata-sentiment", "Sentiment analysis via Ace Data Cloud (x402)", ToolHttpMethod.Post, ToolCategory.Analytics);
+    await this.publishTool("acedata-image-gen", "Image generation via Ace Data Cloud (x402)", ToolHttpMethod.Post, ToolCategory.Custom);
+
+    // Step 6: Jupiter price feed (bounty: AI capabilities with Jupiter)
+    console.log("\n[Crow] ── Step 6: Jupiter Price Feed ──");
   const jupiter = new JupiterPriceFeed();
   const priceData = await jupiter.runPriceWorkflow();
 
